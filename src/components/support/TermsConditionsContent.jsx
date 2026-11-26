@@ -22,7 +22,7 @@ export const TermsConditionsContent = () => {
           Acceptance of Terms
         </h5>
         <p>
-          By creating an account, reserving a pitch slot, entering our sports facility beside Zora Mall (Raipur), or accessing our web and mobile applications, you formally agree to comply with and be legally bound by these Terms &amp; Conditions.
+          By creating an account, reserving a pitch slot, entering our sports facility (Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India), or accessing our web and mobile applications, you formally agree to comply with and be legally bound by these Terms &amp; Conditions.
         </p>
       </section>
 

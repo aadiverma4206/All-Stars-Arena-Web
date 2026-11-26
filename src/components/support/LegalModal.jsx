@@ -106,7 +106,7 @@ export const LegalModal = () => {
 
           {/* Footer Bar */}
           <div className="p-3.5 sm:p-4 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#021712] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
-            <span>All Stars Arena • Beside Zora Mall, Raipur, Chhattisgarh 492006</span>
+            <span>All Stars Arena • Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India</span>
             <div className="flex items-center gap-2">
               {activeTab === 'privacy' && (
                 <Link

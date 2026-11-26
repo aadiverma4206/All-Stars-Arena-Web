@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Star, MapPin, Play, CheckCircle2, ArrowRight } from 'lucide-react';
 import Button from '../components/common/Button';
 import FootballKickLoader from '../components/common/FootballKickLoader';
@@ -8,10 +9,56 @@ import HeroRiverFlow from '../components/common/HeroRiverFlow';
 import HelpCenterSection from '../components/support/HelpCenterSection';
 import BasketballShowcaseSection from '../components/basketball3d/BasketballShowcaseSection';
 import { useThemeStore } from '../store/useThemeStore';
+import forzaBallsPro from '../assets/images/forza-balls-pro.jpg';
+import forzaBallsLight from '../assets/images/forza-balls-light.jpg';
+import forzaSeating from '../assets/images/forza-seating.webp';
+import forzaFootball from '../assets/images/forza-football.webp';
+import forzaGoalkeeper from '../assets/images/forza-goalkeeper.png';
 
 export const HomePage = () => {
   const { theme } = useThemeStore();
   const isDark = theme === 'dark';
+  const [isLocating, setIsLocating] = useState(false);
+
+  const handleGetDirections = (e) => {
+    if (e) e.preventDefault();
+    const destination = '21.237584,81.681742';
+
+    if (typeof window !== 'undefined' && 'geolocation' in navigator) {
+      setIsLocating(true);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setIsLocating(false);
+          try {
+            const userLat = position.coords.latitude;
+            const userLng = position.coords.longitude;
+            const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${destination}&travelmode=driving`;
+            const mapWin = window.open(routeUrl, '_blank', 'noopener,noreferrer');
+            if (!mapWin) {
+              window.location.href = routeUrl;
+            }
+          } catch {
+            window.location.href = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
+          }
+        },
+        (_error) => {
+          setIsLocating(false);
+          const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
+          const mapWin = window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+          if (!mapWin) {
+            window.location.href = fallbackUrl;
+          }
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      );
+    } else {
+      const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
+      const mapWin = window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      if (!mapWin) {
+        window.location.href = fallbackUrl;
+      }
+    }
+  };
 
   const scrollToSection = (id) => {
     if (id === 'top') {
@@ -30,8 +77,8 @@ export const HomePage = () => {
       avatar: 'AB',
       color: 'bg-emerald-600',
       role: 'Weekend Striker',
-      location: 'Raipur (Beside Zora Mall)',
-      text: 'I love playing football, so being able to pick and choose when to play is the best thing ever. The 5G pitch beside Zora Mall is top quality. If I could give 10 stars, I would.'
+      location: 'Raipur (VIP Road)',
+      text: 'I love playing football, so being able to pick and choose when to play is the best thing ever. The 5G pitch infront of Ram Mandir Babylon International is top quality. If I could give 10 stars, I would.'
     },
     {
       name: 'Prithivi',
@@ -87,7 +134,7 @@ export const HomePage = () => {
       color: 'bg-cyan-600',
       role: 'Casual Baller',
       location: 'Raipur (Civil Lines)',
-      text: 'The air-conditioned changing rooms and clean showers are a blessing after an intense 60-minute game. Premium amenities right next to Zora Mall.'
+      text: 'The air-conditioned changing rooms and clean showers are a blessing after an intense 60-minute game. Premium amenities right infront of Ram Mandir Babylon International.'
     },
     {
       name: 'Tushar Sahu',
@@ -162,20 +209,51 @@ export const HomePage = () => {
               </span>
             </h1>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 pt-1 justify-center lg:justify-start">
-              <Button 
-                variant="primary" 
-                size="lg" 
-                icon={Play} 
-                onClick={() => scrollToSection('pitches')}
-                className="w-full sm:w-auto px-6 shadow-xl shadow-sport-500/20 cursor-pointer"
-              >
-                Start Playing
-              </Button>
-              
-              {/* Football Kick Juggling Animation */}
-              <div className="flex items-center justify-center p-1 bg-transparent select-none">
-                <FootballKickLoader size="lg" />
+            <div className="space-y-3.5">
+              <div className="flex flex-col sm:flex-row items-center gap-4 pt-1 justify-center lg:justify-start">
+                <Button 
+                  variant="primary" 
+                  size="lg" 
+                  icon={Play} 
+                  onClick={() => scrollToSection('pitches')}
+                  className="w-full sm:w-auto px-6 shadow-xl shadow-sport-500/20 cursor-pointer"
+                >
+                  Start Playing
+                </Button>
+                
+                {/* Football Kick Juggling Animation */}
+                <div className="flex items-center justify-center p-1 bg-transparent select-none">
+                  <FootballKickLoader size="lg" />
+                </div>
+              </div>
+
+              {/* Join Arena Community WhatsApp Button */}
+              <div className="flex items-center justify-center lg:justify-start">
+                <motion.a
+                  href="https://whatsapp.com/channel/0029Va9pWnD5Ejy6K369WH1C"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-3 px-4 sm:px-5 py-2.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 hover:bg-[#25D366]/10 dark:hover:bg-[#25D366]/15 border border-emerald-300/80 dark:border-emerald-500/40 hover:border-[#25D366] dark:hover:border-[#25D366] text-slate-900 dark:text-white font-black text-xs sm:text-sm shadow-md hover:shadow-xl hover:shadow-[#25D366]/20 transition-all duration-200 cursor-pointer group"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:rotate-12 transition-transform duration-200 shrink-0">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                  </span>
+                  <div className="text-left">
+                    <span className="block text-xs sm:text-sm font-black uppercase tracking-tight text-slate-900 dark:text-white group-hover:text-[#25D366] transition-colors">
+                      Join Arena Community
+                    </span>
+                    <span className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                      Connect on WhatsApp Channel
+                    </span>
+                  </div>
+                  <span className="ml-1 text-slate-400 group-hover:text-[#25D366] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all text-xs font-bold">
+                    ↗
+                  </span>
+                </motion.a>
               </div>
             </div>
           </div>
@@ -207,33 +285,500 @@ export const HomePage = () => {
             Welcome to All Stars Arena
           </h2>
           <p className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">
-            We make playing casual football easy for thousands of football lovers around Raipur. Our simple app gets you playing football on a pitch beside Zora Mall faster than you can say tiki-taka. We pride ourselves in being the home of well organised games, dodgy bicycle kicks and last minute winners.
+            We make playing casual football easy for thousands of football lovers around Raipur. Our simple app gets you playing football on a pitch infront of Ram Mandir Babylon International faster than you can say tiki-taka. We pride ourselves in being the home of well organised games, dodgy bicycle kicks and last minute winners.
           </p>
         </div>
       </section>
 
-      {/* 3. THE STATS NEVER LIE SECTION */}
-      <section id="stats" className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#011f13] p-5 sm:p-10 lg:p-14 border border-emerald-800/40 text-white text-center shadow-2xl scroll-mt-24">
-        <h2 className="text-xl sm:text-4xl font-black uppercase tracking-tight mb-6 sm:mb-10">The Stats Never Lie</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
-          <div>
-            <span className="text-xl min-[360px]:text-2xl sm:text-5xl font-black text-white">001K<span className="text-rose-500">+</span></span>
-            <span className="block text-[9px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mt-1">REGISTERED PLAYERS</span>
+      {/* 2.5 FORZA® BRAND ULTRA-MODERN ARENA GEAR SHOWCASE (AWESOME ANIMATIONS & DUAL-THEME) */}
+      <motion.section 
+        initial={{ opacity: 0, y: 35 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+        className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-emerald-50/70 via-slate-50 to-white dark:bg-gradient-to-b dark:from-[#011a13] dark:via-[#02130e] dark:to-[#000a07] border border-emerald-200/90 dark:border-emerald-500/30 p-5 sm:p-8 lg:p-12 text-slate-900 dark:text-white shadow-xl shadow-emerald-500/5 dark:shadow-2xl dark:shadow-emerald-950/60 scroll-mt-24 space-y-8 transition-colors duration-300"
+      >
+        {/* Subtle Ambient Radial Glows with Floating Motion */}
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.55, 0.3],
+            x: [-15, 15, -15],
+            y: [-10, 10, -10]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-400/15 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" 
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.25, 1],
+            opacity: [0.25, 0.5, 0.25],
+            x: [15, -15, 15],
+            y: [10, -10, 10]
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute -bottom-24 -right-24 w-96 h-96 bg-sport-500/15 rounded-full blur-3xl pointer-events-none" 
+        />
+
+        {/* 1. HERO BRAND LOCKUP HEADER */}
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-emerald-200/80 dark:border-emerald-500/20">
+          <div className="space-y-3 text-left">
+            <motion.div 
+              whileHover={{ scale: 1.03 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[11px] font-black uppercase tracking-widest cursor-default select-none shadow-xs"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-emerald-400"></span>
+              </span>
+              <span>EXCLUSIVE BRAND PARTNER • PRO ARENA STANDARDS</span>
+            </motion.div>
+            
+            <div className="flex flex-wrap items-baseline gap-3">
+              <motion.h2 
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="text-4xl sm:text-6xl font-black uppercase tracking-tighter italic text-transparent bg-clip-text bg-gradient-to-r from-slate-950 via-emerald-700 to-slate-900 dark:from-white dark:via-emerald-300 dark:to-sport-400 animate-gradient-text drop-shadow-sm cursor-default select-none"
+              >
+                FORZA<span className="text-sport-500 not-italic text-3xl sm:text-5xl">®</span>
+              </motion.h2>
+              <span className="text-lg sm:text-2xl font-black uppercase tracking-tight text-emerald-700 dark:text-emerald-300">
+                Official Arena Equipment
+              </span>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl font-medium leading-relaxed">
+              At All Stars Arena, we believe elite ballers deserve world-class matchday quality. We exclusively equip our entire arena with 100% genuine <strong className="text-slate-900 dark:text-white">FORZA®</strong> equipment — from FIFA-grade match balls and ultra-lightweight training spheres to pitchside sheltered team dugouts and stadium nets.
+            </p>
           </div>
-          <div>
-            <span className="text-xl min-[360px]:text-2xl sm:text-5xl font-black text-white">001K<span className="text-rose-500">+</span></span>
-            <span className="block text-[9px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mt-1">GAMES PLAYED</span>
-          </div>
-          <div>
-            <span className="text-xl min-[360px]:text-2xl sm:text-5xl font-black text-white">001K<span className="text-rose-500">+</span></span>
-            <span className="block text-[9px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mt-1">MAX SPOTS AVAILABLE</span>
-          </div>
-          <div>
-            <span className="text-xl min-[360px]:text-2xl sm:text-5xl font-black text-white">001K<span className="text-rose-500">+</span></span>
-            <span className="block text-[9px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mt-1">ACTIVE PLAYERS MONTHLY</span>
+
+          <div className="shrink-0 flex flex-wrap gap-2.5">
+            {[
+              { label: 'Standard', val: 'FIFA Basic Certified', icon: '🏆' },
+              { label: 'Pitch Dugout', val: '8-10 Player Weather Shelter', icon: '🛡️' },
+              { label: 'Turf Ready', val: '100% Arena Integrated', icon: '⚡' },
+            ].map((item, idx) => (
+              <motion.div 
+                key={idx}
+                whileHover={{ y: -4, scale: 1.04 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200 dark:border-emerald-500/30 text-left shadow-xs hover:border-emerald-400/70 dark:hover:border-emerald-400/60 hover:shadow-md hover:shadow-emerald-500/10 transition-colors backdrop-blur-sm cursor-default"
+              >
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 uppercase font-black flex items-center gap-1">
+                  <span>{item.icon}</span> {item.label}
+                </span>
+                <span className="text-xs font-black text-slate-900 dark:text-white block mt-0.5">{item.val}</span>
+              </motion.div>
+            ))}
           </div>
         </div>
-      </section>
+
+        {/* 2. MODERN BENTO GEAR SHOWCASE GRID */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          
+          {/* Card 1: FORZA ULTRALITE & PRO BALLS HERO SHOWCASE (Span 7) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            whileHover={{ y: -6 }}
+            className="lg:col-span-7 h-full rounded-3xl overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-emerald-500/30 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 dark:hover:shadow-emerald-950/70 flex flex-col justify-between group hover:border-emerald-400/60 dark:hover:border-emerald-400/50 transition-all duration-300"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-black">
+              <img 
+                src={isDark ? forzaBallsPro : forzaBallsLight} 
+                alt="FORZA Ultralite and Lite Pro Footballs on Turf"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/assets/images/forza-balls-pro.jpg";
+                }}
+                className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent dark:from-black dark:via-black/30 dark:to-transparent pointer-events-none" />
+              
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-emerald-500/40 text-slate-900 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shadow-sm group-hover:border-emerald-400 transition-colors">
+                  🔥 PRO BALL TECHNOLOGY
+                </span>
+                <span className="px-3 py-1 rounded-full bg-sport-500 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-sm">
+                  280G &amp; 350G SERIES
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div className="text-left">
+                  <span className="text-[10px] uppercase font-black text-emerald-300 dark:text-emerald-400 tracking-widest block">
+                    Advanced Feather-Aero Construction
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white drop-shadow-sm group-hover:text-emerald-300 transition-colors">
+                    FORZA® Ultralite &amp; Lite Series
+                  </h3>
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/60 dark:bg-black/70 backdrop-blur-md border border-white/20 text-xs font-bold text-white shadow-sm">
+                  <span>Match &amp; Training</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                Featuring calibrated 280g Ultralite and 350g Lite match balls designed with aerodynamic textured grooves. Provides cushioned contact, lightning-fast ball speed, and zero water absorption for high-intensity 5v5/7v7 games.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Feather-Touch</span>
+                  <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">280G &amp; 350G</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Groove Aero</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-white">True Flight Path</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Availability</span>
+                  <span className="text-xs font-black text-sport-600 dark:text-sport-400">All Slots Free</span>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Card 2: FORZA BLACK SQUAD DUGOUT SEATING (Span 5) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            whileHover={{ y: -6 }}
+            className="lg:col-span-5 h-full rounded-3xl overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-emerald-500/30 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 dark:hover:shadow-emerald-950/70 flex flex-col justify-between group hover:border-emerald-400/60 dark:hover:border-emerald-400/50 transition-all duration-300"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-black">
+              <img 
+                src={forzaSeating} 
+                alt="FORZA Black Sheltered Team Dugout Seating"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/assets/images/forza-seating.webp";
+                }}
+                className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent dark:from-black dark:via-black/30 dark:to-transparent pointer-events-none" />
+              
+              <div className="absolute top-4 left-4">
+                <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-emerald-500/40 text-slate-900 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shadow-sm group-hover:border-emerald-400 transition-colors">
+                  🏟️ PITCHSIDE DUGOUT
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div className="text-left">
+                  <span className="text-[10px] uppercase font-black text-emerald-300 dark:text-emerald-400 tracking-widest block">
+                    Sheltered Team Bench
+                  </span>
+                  <h3 className="text-xl font-black uppercase tracking-tight text-white drop-shadow-sm group-hover:text-emerald-300 transition-colors">
+                    FORZA® Black Dugout
+                  </h3>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/30 border border-emerald-400 text-emerald-200 font-black text-xs uppercase shadow-sm">
+                  8-10 Seats
+                </span>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                Heavy-duty black canopy team dugout benches stationed at the pitch sideline. Substitutes, coaches, and team bags stay 100% shielded from intense heat, wind, and monsoon rain.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Canopy</span>
+                  <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">UV &amp; Rainproof</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Frame</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-white">Steel Alloy</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Squad Use</span>
+                  <span className="text-xs font-black text-sport-600 dark:text-sport-400">Every Pitch</span>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Card 3: FORZA FIFA BASIC MATCH BALL (Span 5) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            whileHover={{ y: -6 }}
+            className="lg:col-span-5 h-full rounded-3xl overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-emerald-500/30 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 dark:hover:shadow-emerald-950/70 flex flex-col justify-between group hover:border-emerald-400/60 dark:hover:border-emerald-400/50 transition-all duration-300"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-black">
+              <img 
+                src={forzaFootball} 
+                alt="FORZA Official Club FIFA Basic Match Ball"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/assets/images/forza-football.webp";
+                }}
+                className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent dark:from-black dark:via-black/30 dark:to-transparent pointer-events-none" />
+              
+              <div className="absolute top-4 left-4">
+                <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-emerald-500/40 text-slate-900 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shadow-sm group-hover:border-emerald-400 transition-colors">
+                  ⚽ FIFA CERTIFIED MATCH BALL
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div className="text-left">
+                  <span className="text-[10px] uppercase font-black text-emerald-300 dark:text-emerald-400 tracking-widest block">
+                    Matchday Regulation
+                  </span>
+                  <h3 className="text-xl font-black uppercase tracking-tight text-white drop-shadow-sm group-hover:text-emerald-300 transition-colors">
+                    FORZA® Club Match Ball
+                  </h3>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-sport-500 text-slate-950 text-xs font-black uppercase shadow-sm">
+                  Size 4 &amp; 5
+                </span>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                Thermally bonded 24-panel construction with FIFA Basic approval. Consistent bounce height, razor-sharp spin response, and official matchweight for league games.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Approval</span>
+                  <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">FIFA Basic</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Bonding</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-white">Thermal Seam</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} transition={{ type: "spring", stiffness: 400 }} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/40 transition-colors cursor-default">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black block">Pitch Turf</span>
+                  <span className="text-xs font-black text-sport-600 dark:text-sport-400">5G Synthetic</span>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Card 4: FULL FORZA ECOSYSTEM SPECTRUM & FLUSH-RIGHT FULL-HEIGHT GOALKEEPER (Span 7) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            whileHover={{ y: -6 }}
+            className="lg:col-span-7 h-full rounded-3xl p-5 sm:p-7 lg:p-8 bg-gradient-to-br from-emerald-50/90 via-white to-slate-50 dark:bg-gradient-to-br dark:from-[#011a13] dark:via-[#021f17] dark:to-[#000a07] animate-gradient-slow border border-emerald-200/90 dark:border-emerald-500/30 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 dark:hover:shadow-emerald-950/70 flex flex-col justify-between text-left group hover:border-emerald-400/60 dark:hover:border-emerald-400/50 transition-all duration-300 relative overflow-hidden"
+          >
+            {/* Dynamic Ambient Stadium Backlight strictly behind Goalkeeper on Right Edge with Gradient Animation */}
+            <motion.div 
+              animate={{ 
+                scale: [1, 1.25, 1],
+                opacity: [0.25, 0.55, 0.25],
+                rotate: [0, 90, 0]
+              }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute right-0 bottom-0 w-80 sm:w-96 h-80 sm:h-96 bg-gradient-to-br from-emerald-400/25 via-teal-400/20 to-sport-500/20 dark:from-emerald-400/30 dark:via-emerald-500/20 dark:to-teal-500/20 rounded-full blur-3xl pointer-events-none -z-0" 
+            />
+            <motion.div 
+              animate={{ 
+                scale: [1.2, 1, 1.2],
+                opacity: [0.2, 0.45, 0.2]
+              }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute right-6 bottom-4 w-60 h-60 bg-gradient-to-tl from-sport-500/20 to-emerald-400/25 rounded-full blur-2xl pointer-events-none -z-0" 
+            />
+
+            {/* Left Content Area (Occupies ~60-63% of card, leaving right side clean for full-height athlete) */}
+            <div className="relative z-10 w-full md:w-[62%] lg:w-[63%] flex flex-col justify-between h-full space-y-5">
+              
+              {/* Header Content */}
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-black uppercase tracking-wider">
+                  <span className="animate-pulse">⚡</span>
+                  <span>100% FORZA® INTEGRATED FACILITY</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-slate-900 dark:text-white leading-tight">
+                  How We Use FORZA® Across All Arena Operations
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                  We believe in zero compromises. Every match, practice drill, and corporate tournament at All Stars Arena is powered exclusively by authentic FORZA® brand equipment:
+                </p>
+              </div>
+
+              {/* 4 Feature Cards (2x2 Grid) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {[
+                  { icon: "⚽", title: "Match & Lite Balls", desc: "Official FORZA Size 4 & 5 balls pumped and ready for every booking." },
+                  { icon: "🏟️", title: "Canopy Dugouts", desc: "Full-weather team shelter with seating for 8-10 players per sideline." },
+                  { icon: "🥅", title: "Heavy-Duty Goal Nets", desc: "FORZA stadium-grade rebound nets withstand maximum power shots." },
+                  { icon: "🧤", title: "Pro Goalkeeper Gear", desc: "Official FORZA match jerseys, padded keeper tops, and NGE grip gloves.", highlight: true },
+                ].map((feat, idx) => (
+                  <motion.div 
+                    key={idx}
+                    whileHover={{ scale: 1.03, x: 2 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="p-3 rounded-2xl bg-white/95 dark:bg-black/75 border border-emerald-100 dark:border-emerald-900/60 shadow-xs hover:border-emerald-400/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:shadow-emerald-500/10 transition-all space-y-1 cursor-default group/item backdrop-blur-xs"
+                  >
+                    <span className="text-lg block transform group-hover/item:scale-125 group-hover/item:rotate-12 transition-transform duration-300">
+                      {feat.icon}
+                    </span>
+                    <h4 className={`text-[11px] font-black uppercase transition-colors ${
+                      feat.highlight 
+                        ? 'text-emerald-600 dark:text-emerald-400' 
+                        : 'text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400'
+                    }`}>
+                      {feat.title}
+                    </h4>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400 leading-snug">
+                      {feat.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Mobile View Goalkeeper Athlete (Only shown on <md screens) */}
+              <div className="md:hidden flex flex-col items-center justify-center pt-1">
+                <span className="mb-2 px-2.5 py-1 rounded-full bg-white/95 dark:bg-black/90 border border-emerald-300/80 dark:border-emerald-500/50 text-[10px] font-black text-slate-900 dark:text-emerald-300 uppercase tracking-wider shadow-sm flex items-center gap-1 backdrop-blur-md">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
+                  <span>🧤 FORZA® NGE APPAREL</span>
+                </span>
+                <img 
+                  src={forzaGoalkeeper} 
+                  alt="FORZA Official Goalkeeper Kit & NGE Gloves"
+                  className="h-56 w-auto object-contain object-bottom drop-shadow-xl"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Bottom Bar: CTA & Link */}
+              <div className="pt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs border-t border-emerald-200/70 dark:border-emerald-900/60">
+                <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px] sm:text-xs">
+                  Ready to feel the difference on the pitch?
+                </span>
+                <motion.button 
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(16, 185, 129, 0.45)" }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => scrollToSection('pitches')}
+                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-sport-500 hover:bg-sport-600 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-sport-500/20 cursor-pointer flex items-center justify-center gap-1.5 group/btn shrink-0"
+                >
+                  <span>Experience FORZA Gear</span>
+                  <span className="transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5 transition-transform duration-200 font-bold">↗</span>
+                </motion.button>
+              </div>
+
+            </div>
+
+            {/* Desktop Full-Height Right Side Goalkeeper Athlete Showcase (Flush to Right Edge) */}
+            <div className="hidden md:flex flex-col items-center justify-end absolute right-2 lg:right-4 bottom-0 top-0 w-[36%] lg:w-[35%] pointer-events-none z-10 overflow-hidden">
+              {/* Floating Badge Centered Horizontally Above Goalkeeper */}
+              <motion.div 
+                whileHover={{ scale: 1.05 }}
+                className="mt-6 mb-auto z-20 pointer-events-auto cursor-default"
+              >
+                <span className="px-3 py-1.5 rounded-full bg-white/95 dark:bg-black/90 border border-emerald-300/80 dark:border-emerald-500/50 text-[10px] font-black text-slate-900 dark:text-emerald-300 uppercase tracking-wider shadow-lg flex items-center gap-1.5 backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
+                  <span>🧤 FORZA® NGE APPAREL</span>
+                </span>
+              </motion.div>
+
+              {/* Full Height Goalkeeper Image Flush Right */}
+              <motion.img 
+                src={forzaGoalkeeper} 
+                alt="FORZA Official Goalkeeper Kit & NGE Gloves"
+                whileHover={{ scale: 1.04, y: -4 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/assets/images/forza-goalkeeper.png";
+                }}
+                className="h-[88%] max-h-[440px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_35px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_20px_40px_rgba(16,185,129,0.25)] select-none pointer-events-auto"
+                loading="lazy"
+              />
+            </div>
+
+          </motion.div>
+
+        </div>
+      </motion.section>
+
+      {/* 3. THE STATS NEVER LIE SECTION WITH DYNAMIC GRADIENT COLOR ANIMATION */}
+      <motion.section 
+        id="stats" 
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="relative rounded-2xl sm:rounded-3xl overflow-hidden p-6 sm:p-10 lg:p-14 border border-emerald-500/30 text-white text-center shadow-2xl scroll-mt-24 bg-gradient-to-br from-[#011912] via-[#022c22] via-[#013527] to-[#011410] animate-gradient-slow"
+      >
+        {/* Animated Floating Aurora Gradient Orbs */}
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            x: [-30, 30, -30],
+            y: [-20, 20, -20],
+            opacity: [0.35, 0.65, 0.35]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-20 -left-20 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-gradient-to-br from-emerald-400/35 via-teal-300/25 to-transparent blur-3xl pointer-events-none"
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1.25, 1, 1.25],
+            x: [30, -30, 30],
+            y: [20, -20, 20],
+            opacity: [0.25, 0.55, 0.25]
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute -bottom-20 -right-20 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-gradient-to-tl from-sport-500/35 via-emerald-500/25 to-transparent blur-3xl pointer-events-none"
+        />
+
+        <div className="relative z-10 space-y-6 sm:space-y-10">
+          <motion.h2 
+            whileHover={{ scale: 1.02 }}
+            className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-200 via-sport-400 to-white animate-gradient-text drop-shadow-md select-none cursor-default"
+          >
+            The Stats Never Lie
+          </motion.h2>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+            {[
+              { num: '001K', plus: '+', label: 'REGISTERED PLAYERS', grad: 'from-emerald-300 via-teal-200 to-sport-400' },
+              { num: '001K', plus: '+', label: 'GAMES PLAYED', grad: 'from-sport-400 via-emerald-300 to-teal-200' },
+              { num: '001K', plus: '+', label: 'MAX SPOTS AVAILABLE', grad: 'from-teal-300 via-sport-400 to-emerald-300' },
+              { num: '001K', plus: '+', label: 'ACTIVE PLAYERS MONTHLY', grad: 'from-emerald-300 via-sport-300 to-teal-300' },
+            ].map((stat, idx) => (
+              <motion.div 
+                key={idx}
+                whileHover={{ scale: 1.06, y: -4 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="p-4 sm:p-6 rounded-2xl bg-white/5 dark:bg-black/40 border border-emerald-500/25 hover:border-emerald-400/60 backdrop-blur-md transition-all shadow-lg hover:shadow-emerald-500/20 group cursor-default"
+              >
+                <span className={`text-2xl min-[360px]:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r ${stat.grad} animate-gradient-text block`}>
+                  {stat.num}<span className="text-rose-500 text-xl sm:text-4xl lg:text-5xl">{stat.plus}</span>
+                </span>
+                <span className="block text-[9px] sm:text-xs font-black text-slate-300 group-hover:text-white uppercase tracking-widest mt-2 transition-colors">
+                  {stat.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
 
       {/* 4. FIND. BOOK. PLAY. 3-STEP SECTION */}
       <section id="how-it-works" className="footy-card p-4 sm:p-8 lg:p-14 space-y-6 sm:space-y-10 text-center scroll-mt-24">
@@ -429,7 +974,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 7. ALL STARS ARENA LOCATION — EXCLUSIVELY BESIDE Zora MALL, RAIPUR */}
+      {/* 7. ALL STARS ARENA LOCATION — INFRONT OF RAM MANDIR BABYLON INTERNATIONAL, VIP ROAD, RAIPUR */}
       <section id="pitches" className="footy-card p-4 sm:p-8 lg:p-12 space-y-6 sm:space-y-8 scroll-mt-24">
         
         {/* Venue Location Hero Banner */}
@@ -445,7 +990,7 @@ export const HomePage = () => {
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-semibold max-w-2xl leading-relaxed flex items-center space-x-1.5">
                 <span className="text-sport-400 font-bold shrink-0">📍 Address:</span>
-                <span>Beside Zora Mall, Raipur, Chhattisgarh 492006</span>
+                <span>Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India</span>
               </p>
             </div>
 
@@ -455,13 +1000,23 @@ export const HomePage = () => {
                 <span>🟢 OPEN TODAY • 06:00 AM – 12:00 AM</span>
               </div>
               <a 
-                href="https://maps.google.com/?q=Zora+Mall+Raipur" 
+                href="https://www.google.com/maps/dir/?api=1&destination=21.237584,81.681742" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                onClick={handleGetDirections}
                 className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sport-500 hover:bg-sport-600 text-white text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-sport-500/20 cursor-pointer text-center"
               >
-                <span>🗺️ Get Directions on Maps</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                {isLocating ? (
+                  <>
+                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin shrink-0"></span>
+                    <span>Getting Live Route...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>🗺️ Get Directions on Maps</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </>
+                )}
               </a>
             </div>
           </div>

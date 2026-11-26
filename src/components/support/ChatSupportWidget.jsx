@@ -30,7 +30,8 @@ Your turf slot booking is confirmed instantly upon successful payment.
 • Need to reset your PIN? Visit Profile > Wallet Security > Reset PIN.`,
 
   location: `📍 **Raipur Arena Location & Directions:**
-• **Address:** Beside Zora Mall, VIP Road, Near Airport Circle, Raipur, Chhattisgarh 492006.
+• **Address:** Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India.
+• **Coordinates:** 21.237584, 81.681742
 • **Timings:** Open 7 Days a week from 06:00 AM to 12:00 AM (Midnight).
 • **Parking:** Free dedicated 50+ vehicle parking space right outside the turf gates.
 • **Turf Type:** Official 5G ARENA Synthetic Turf with 350+ LUX stadium night lights.`,
@@ -97,7 +98,7 @@ export const ChatSupportWidget = () => {
         replyText = BOT_RESPONSES.refund;
       } else if (lower.includes('wallet') || lower.includes('top-up') || lower.includes('pin') || lower.includes('balance')) {
         replyText = BOT_RESPONSES.wallet;
-      } else if (lower.includes('location') || lower.includes('where') || lower.includes('address') || lower.includes('Zora') || lower.includes('raipur') || lower.includes('map')) {
+      } else if (lower.includes('location') || lower.includes('where') || lower.includes('address') || lower.includes('mandir') || lower.includes('babylon') || lower.includes('vip') || lower.includes('raipur') || lower.includes('map')) {
         replyText = BOT_RESPONSES.location;
       }
 

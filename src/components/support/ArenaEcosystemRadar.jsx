@@ -324,7 +324,7 @@ export const ArenaEcosystemRadar = () => {
     { id: 'o2', label: '1800-123-4567', icon: PhoneCall, angle: 30, color: 'text-emerald-500', hoverBorder: 'hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400', action: () => openCallModal() },
     { id: 'o3', label: 'Rubber Studs TF', icon: Footprints, angle: 60, color: 'text-teal-500', hoverBorder: 'hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400', action: () => openLegalModal('risk') },
     { id: 'o4', label: 'Free 50+ Parking', icon: CheckCircle2, angle: 90, color: 'text-indigo-500', hoverBorder: 'hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400', action: () => {} },
-    { id: 'o5', label: 'Beside Zora Mall', icon: MapPin, angle: 120, color: 'text-rose-500', hoverBorder: 'hover:border-rose-500 hover:text-rose-600 dark:hover:text-rose-400', action: () => {} },
+    { id: 'o5', label: 'VIP Road, Raipur', icon: MapPin, angle: 120, color: 'text-rose-500', hoverBorder: 'hover:border-rose-500 hover:text-rose-600 dark:hover:text-rose-400', action: () => {} },
     { id: 'o6', label: 'AC Locker Rooms', icon: CheckCircle2, angle: 150, color: 'text-cyan-500', hoverBorder: 'hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400', action: () => {} },
     { id: 'o7', label: 'Risk Disclosure', icon: AlertTriangle, angle: 180, color: 'text-orange-500', hoverBorder: 'hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400', action: () => openLegalModal('risk') },
     { id: 'o8', label: 'Terms of Use', icon: FileText, angle: 210, color: 'text-purple-500', hoverBorder: 'hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400', action: () => openLegalModal('terms') },

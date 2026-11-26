@@ -64,16 +64,19 @@ export const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#011410]/95 backdrop-blur-md border-b border-slate-200 dark:border-emerald-950/80 transition-colors overflow-x-clip">
       <div className="max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-12">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-18 sm:h-22 lg:h-24">
           
-          {/* Brand Logo */}
+          {/* Brand Logo & Name */}
           <button 
             onClick={() => scrollToSection('top')}
-            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer focus:outline-none group text-left min-w-0"
+            className="flex items-center gap-3 sm:gap-3.5 lg:gap-4 cursor-pointer focus:outline-none group text-left min-w-0"
             aria-label="All Stars Arena Home"
           >
-            <AllStarsLogo size="md" />
-            <span className="text-sm sm:text-lg lg:text-xl font-black tracking-tight text-slate-900 dark:text-white group-hover:text-sport-500 dark:group-hover:text-sport-400 transition-colors truncate">
+            <AllStarsLogo 
+              size="md" 
+              imgClassName="h-12 sm:h-16 lg:h-18 w-auto max-w-[130px] sm:max-w-[170px] lg:max-w-[210px]" 
+            />
+            <span className="text-lg sm:text-2xl lg:text-3xl font-black tracking-tight text-slate-900 dark:text-white group-hover:text-sport-500 dark:group-hover:text-sport-400 transition-colors truncate">
               All Stars Arena
             </span>
           </button>
@@ -148,10 +151,10 @@ export const Navbar = () => {
                   <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                     <button
                       onClick={() => scrollToSection('top')}
-                      className="flex items-center gap-2.5 text-left focus:outline-none group"
+                      className="flex items-center gap-3 text-left focus:outline-none group"
                     >
-                      <AllStarsLogo size="sm" />
-                      <span className="text-sm font-black tracking-tight text-slate-900 dark:text-white group-hover:text-sport-500 transition-colors">
+                      <AllStarsLogo size="md" imgClassName="h-11 sm:h-13 w-auto max-w-[120px]" />
+                      <span className="text-base sm:text-xl font-black tracking-tight text-slate-900 dark:text-white group-hover:text-sport-500 transition-colors">
                         All Stars Arena
                       </span>
                     </button>

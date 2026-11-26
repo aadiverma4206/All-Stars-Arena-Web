@@ -144,7 +144,7 @@ export const PrivacyPolicyPage = () => {
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
               <MapPin className="w-3.5 h-3.5 text-sport-400" />
-              <span>Beside Zora Mall, Raipur (C.G.)</span>
+              <span>Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India</span>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -189,7 +189,7 @@ export const PrivacyPolicyPage = () => {
           </div>
 
           <p>
-            Welcome to <strong>All Stars Arena</strong> ("we," "our," or "the Arena"). We provide state-of-the-art pickup sports experiences, ARENA 5G synthetic turf rentals, basketball courts, and athlete management platforms located beside <strong>Zora Mall, Raipur, Chhattisgarh 492006</strong>.
+            Welcome to <strong>All Stars Arena</strong> ("we," "our," or "the Arena"). We provide state-of-the-art pickup sports experiences, ARENA 5G synthetic turf rentals, basketball courts, and athlete management platforms located <strong>Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India</strong>.
           </p>
 
           <p>
@@ -325,7 +325,7 @@ export const PrivacyPolicyPage = () => {
           </div>
 
           <p>
-            All Stars Arena operates closed-circuit high-definition sports cameras and VAR systems covering our pitches and venue perimeters beside Zora Mall, Raipur.
+            All Stars Arena operates closed-circuit high-definition sports cameras and VAR systems covering our pitches and venue perimeters Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India.
           </p>
 
           <div className="space-y-3 text-xs">
@@ -546,7 +546,7 @@ export const PrivacyPolicyPage = () => {
               <MapPin className="w-4 h-4 text-sport-500" />
               <h4 className="font-extrabold text-slate-900 dark:text-white">Physical Venue</h4>
               <p className="text-slate-600 dark:text-slate-300 font-medium">
-                Beside Zora Mall, Raipur, Chhattisgarh 492006, India
+                Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India
               </p>
               <span className="text-[10px] text-slate-500 block">Walk-in Arena Desk Available</span>
             </div>

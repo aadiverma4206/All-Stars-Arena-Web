@@ -555,4 +555,68 @@ button:active,
   will-change: transform;
 }
 
+/* ==========================================================================
+   DYNAMIC SMOOTH GRADIENT COLOR ANIMATIONS (GPU ACCELERATED)
+   ========================================================================== */
+@keyframes gradient-flow-x {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-flow-xy {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 250% 250% !important;
+  animation: gradient-flow-x 6s ease infinite;
+}
+
+.animate-gradient-slow {
+  background-size: 250% 250% !important;
+  animation: gradient-flow-xy 12s ease infinite;
+}
+
+.animate-gradient-text {
+  background-size: 200% auto !important;
+  animation: gradient-flow-x 4s ease infinite;
+}
+
+@keyframes gradient-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.animate-gradient-pulse {
+  animation: gradient-pulse 4s ease-in-out infinite;
+}
+
+
 

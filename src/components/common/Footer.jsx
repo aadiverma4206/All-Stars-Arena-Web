@@ -79,7 +79,7 @@ export const Footer = () => {
               <AllStarsLogo size="md" showText={true} inverted={true} />
             </button>
             <p className="text-[11px] text-slate-400 leading-relaxed pt-1">
-              Premier Pickup Football &amp; Arena Management • Beside Zora Mall, Raipur, Chhattisgarh.
+              Premier Pickup Football &amp; Arena Management • Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India.
             </p>
             <div className="pt-2">
               <div className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-black">

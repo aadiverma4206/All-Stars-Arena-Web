@@ -3,25 +3,26 @@ import React from 'react';
 export const AllStarsLogo = ({ 
   size = 'md', 
   className = '',
+  imgClassName = '',
   showText = false,
   textClassName = '',
   inverted = false
 }) => {
   const sizeMap = {
-    sm: 'h-8 sm:h-10 w-auto max-w-[90px] sm:max-w-[120px]',
-    md: 'h-9 sm:h-12 md:h-14 w-auto max-w-[110px] sm:max-w-[140px] md:max-w-[160px]',
-    lg: 'h-14 sm:h-20 md:h-24 w-auto max-w-[160px] sm:max-w-[200px] md:max-w-[240px]',
-    xl: 'h-18 sm:h-28 md:h-36 w-auto max-w-[190px] sm:max-w-[260px] md:max-w-[320px]'
+    sm: 'h-9 sm:h-11 w-auto max-w-[100px] sm:max-w-[130px]',
+    md: 'h-11 sm:h-14 md:h-16 lg:h-18 w-auto max-w-[130px] sm:max-w-[170px] md:max-w-[210px]',
+    lg: 'h-16 sm:h-22 md:h-26 w-auto max-w-[180px] sm:max-w-[230px] md:max-w-[280px]',
+    xl: 'h-22 sm:h-32 md:h-40 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[360px]'
   };
 
   const textSizeMap = {
-    sm: 'text-xs sm:text-sm font-black',
-    md: 'text-sm sm:text-base md:text-lg font-black',
-    lg: 'text-lg sm:text-xl md:text-2xl font-black',
-    xl: 'text-xl sm:text-2xl md:text-3xl font-black'
+    sm: 'text-sm sm:text-base font-black',
+    md: 'text-base sm:text-xl md:text-2xl font-black',
+    lg: 'text-xl sm:text-2xl md:text-3xl font-black',
+    xl: 'text-2xl sm:text-3xl md:text-4xl font-black'
   };
 
-  const currentSize = sizeMap[size] || sizeMap.md;
+  const currentSize = imgClassName || sizeMap[size] || sizeMap.md;
   const currentTextSize = textSizeMap[size] || textSizeMap.md;
 
   const filterClass = inverted 
