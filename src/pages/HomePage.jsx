@@ -20,9 +20,14 @@ export const HomePage = () => {
   const isDark = theme === 'dark';
   const [isLocating, setIsLocating] = useState(false);
 
+  const whatsappCommunityUrl = import.meta.env.VITE_WHATSAPP_COMMUNITY_URL;
+  const arenaCoords = import.meta.env.VITE_ARENA_LOCATION_COORDS;
+  const arenaLocationUrl = import.meta.env.VITE_ARENA_LOCATION_URL;
+  const arenaAddress = import.meta.env.VITE_ARENA_ADDRESS;
+
   const handleGetDirections = (e) => {
     if (e) e.preventDefault();
-    const destination = '21.237584,81.681742';
+    const destination = arenaCoords;
 
     if (typeof window !== 'undefined' && 'geolocation' in navigator) {
       setIsLocating(true);
@@ -230,7 +235,7 @@ export const HomePage = () => {
               {/* Join Arena Community WhatsApp Button */}
               <div className="flex items-center justify-center lg:justify-start">
                 <motion.a
-                  href="https://whatsapp.com/channel/0029Va9pWnD5Ejy6K369WH1C"
+                  href={whatsappCommunityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.03, y: -2 }}
@@ -990,7 +995,7 @@ export const HomePage = () => {
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-semibold max-w-2xl leading-relaxed flex items-center space-x-1.5">
                 <span className="text-sport-400 font-bold shrink-0">📍 Address:</span>
-                <span>Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India</span>
+                <span>{arenaAddress}</span>
               </p>
             </div>
 
@@ -1000,7 +1005,7 @@ export const HomePage = () => {
                 <span>🟢 OPEN TODAY • 06:00 AM – 12:00 AM</span>
               </div>
               <a 
-                href="https://www.google.com/maps/dir/?api=1&destination=21.237584,81.681742" 
+                href={arenaLocationUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 onClick={handleGetDirections}
