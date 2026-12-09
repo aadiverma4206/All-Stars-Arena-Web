@@ -30,8 +30,8 @@ Your turf slot booking is confirmed instantly upon successful payment.
 • Need to reset your PIN? Visit Profile > Wallet Security > Reset PIN.`,
 
   location: `📍 **Raipur Arena Location & Directions:**
-• **Address:** Infront Of Ram Mandir Babylon International, VIP Road, Raipur C.G. India.
-• **Coordinates:** 21.237584, 81.681742
+• **Address:** ${import.meta.env.VITE_ARENA_ADDRESS}.
+• **Coordinates:** ${import.meta.env.VITE_ARENA_LOCATION_COORDS}
 • **Timings:** Open 7 Days a week from 06:00 AM to 12:00 AM (Midnight).
 • **Parking:** Free dedicated 50+ vehicle parking space right outside the turf gates.
 • **Turf Type:** Official 5G ARENA Synthetic Turf with 350+ LUX stadium night lights.`,

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Star, MapPin, Play, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Star, MapPin, Play, ArrowRight } from 'lucide-react';
 import Button from '../components/common/Button';
 import FootballKickLoader from '../components/common/FootballKickLoader';
 import FootballScene from '../components/football3d/FootballScene';
@@ -18,52 +18,11 @@ import forzaGoalkeeper from '../assets/images/forza-goalkeeper.png';
 export const HomePage = () => {
   const { theme } = useThemeStore();
   const isDark = theme === 'dark';
-  const [isLocating, setIsLocating] = useState(false);
 
   const whatsappCommunityUrl = import.meta.env.VITE_WHATSAPP_COMMUNITY_URL;
   const arenaCoords = import.meta.env.VITE_ARENA_LOCATION_COORDS;
-  const arenaLocationUrl = import.meta.env.VITE_ARENA_LOCATION_URL;
+  const arenaLocationUrl = `https://www.google.com/maps/dir/?api=1&destination=${arenaCoords}&travelmode=driving`;
   const arenaAddress = import.meta.env.VITE_ARENA_ADDRESS;
-
-  const handleGetDirections = (e) => {
-    if (e) e.preventDefault();
-    const destination = arenaCoords;
-
-    if (typeof window !== 'undefined' && 'geolocation' in navigator) {
-      setIsLocating(true);
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setIsLocating(false);
-          try {
-            const userLat = position.coords.latitude;
-            const userLng = position.coords.longitude;
-            const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${destination}&travelmode=driving`;
-            const mapWin = window.open(routeUrl, '_blank', 'noopener,noreferrer');
-            if (!mapWin) {
-              window.location.href = routeUrl;
-            }
-          } catch {
-            window.location.href = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
-          }
-        },
-        (_error) => {
-          setIsLocating(false);
-          const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
-          const mapWin = window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-          if (!mapWin) {
-            window.location.href = fallbackUrl;
-          }
-        },
-        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
-      );
-    } else {
-      const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=driving`;
-      const mapWin = window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-      if (!mapWin) {
-        window.location.href = fallbackUrl;
-      }
-    }
-  };
 
   const scrollToSection = (id) => {
     if (id === 'top') {
@@ -268,6 +227,46 @@ export const HomePage = () => {
             <FootballScene />
           </div>
         </div>
+      </section>
+
+      {/* ALL STARS ARENA LOCATION — INFRONT OF RAM MANDIR BABYLON INTERNATIONAL, VIP ROAD, RAIPUR */}
+      <section id="pitches" className="footy-card p-4 sm:p-8 lg:p-12 scroll-mt-24">
+        
+        {/* Venue Location Hero Banner */}
+        <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 bg-gradient-to-br from-emerald-50/90 via-white to-slate-50 dark:bg-none dark:bg-[#011f13] border border-emerald-200/90 dark:border-emerald-800/40 text-slate-900 dark:text-white shadow-lg dark:shadow-2xl transition-colors duration-300">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-sport-500/10 border border-emerald-500/30 dark:border-sport-500/30 text-emerald-700 dark:text-sport-400 text-xs font-black uppercase tracking-wider">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>OFFICIAL ARENA LOCATION</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 dark:text-white break-words">
+                All Stars Arena — Raipur
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold max-w-2xl leading-relaxed flex items-center space-x-1.5">
+                <span className="text-emerald-600 dark:text-sport-400 font-bold shrink-0">📍 Address:</span>
+                <span>{arenaAddress}</span>
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full sm:w-auto">
+              <div className="inline-flex items-center justify-center space-x-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold text-center">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse shrink-0"></span>
+                <span>🟢 OPEN TODAY • 06:00 AM – 12:00 AM</span>
+              </div>
+              <a 
+                href={arenaLocationUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sport-500 hover:bg-sport-600 text-white text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-sport-500/20 cursor-pointer text-center"
+              >
+                <span>🗺️ Get Directions on Maps</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       {/* 2. AS FEATURED ON & WELCOME SECTION */}
@@ -977,110 +976,6 @@ export const HomePage = () => {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* 7. ALL STARS ARENA LOCATION — INFRONT OF RAM MANDIR BABYLON INTERNATIONAL, VIP ROAD, RAIPUR */}
-      <section id="pitches" className="footy-card p-4 sm:p-8 lg:p-12 space-y-6 sm:space-y-8 scroll-mt-24">
-        
-        {/* Venue Location Hero Banner */}
-        <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 bg-[#011f13] border border-emerald-800/40 text-white shadow-2xl space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800">
-            <div className="space-y-3">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sport-500/10 border border-sport-500/30 text-sport-400 text-xs font-black uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>OFFICIAL ARENA LOCATION</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white break-words">
-                All Stars Arena — Raipur
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 font-semibold max-w-2xl leading-relaxed flex items-center space-x-1.5">
-                <span className="text-sport-400 font-bold shrink-0">📍 Address:</span>
-                <span>{arenaAddress}</span>
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full sm:w-auto">
-              <div className="inline-flex items-center justify-center space-x-2 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                <span>🟢 OPEN TODAY • 06:00 AM – 12:00 AM</span>
-              </div>
-              <a 
-                href={arenaLocationUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={handleGetDirections}
-                className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sport-500 hover:bg-sport-600 text-white text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-sport-500/20 cursor-pointer text-center"
-              >
-                {isLocating ? (
-                  <>
-                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin shrink-0"></span>
-                    <span>Getting Live Route...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>🗺️ Get Directions on Maps</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </>
-                )}
-              </a>
-            </div>
-          </div>
-
-          {/* Key Arena Features Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 uppercase font-black block">💡 Lighting</span>
-              <span className="text-[11px] sm:text-xs font-extrabold text-white break-words">350+ LUX Night LED</span>
-            </div>
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 uppercase font-black block">🎥 Quality</span>
-              <span className="text-[11px] sm:text-xs font-extrabold text-white break-words">ARENA 5G Synthetic Turf</span>
-            </div>
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 uppercase font-black block">🚗 Parking</span>
-              <span className="text-[11px] sm:text-xs font-extrabold text-white break-words">Free Dedicated 50+ Bays</span>
-            </div>
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 uppercase font-black block">🚿 Facilities</span>
-              <span className="text-[11px] sm:text-xs font-extrabold text-white break-words">AC Changing Rooms</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Venue Facilities */}
-        <div className="p-6 rounded-3xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 space-y-4">
-          <h4 className="font-black text-base text-slate-900 dark:text-white uppercase flex items-center space-x-2">
-            <CheckCircle2 className="w-5 h-5 text-sport-500" />
-            <span>Raipur Arena Facilities &amp; Amenities</span>
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>Air-Conditioned Player Changing Rooms &amp; Showers</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>Free Dedicated 50+ Vehicle Parking Space</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>350+ LUX Stadium Floodlights for Night Matches</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>Official Thermally Bonded Size-5 Match Balls Provided</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>Sub-Base Drainage (100% Playable in Monsoon)</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="text-sport-500 font-black">•</span>
-              <span>Sports Hydration, Drinks &amp; First Aid Desk</span>
-            </div>
-          </div>
-        </div>
-
       </section>
 
       {/* 8. HELP & SUPPORT AND LEGAL INFORMATION HUB */}
