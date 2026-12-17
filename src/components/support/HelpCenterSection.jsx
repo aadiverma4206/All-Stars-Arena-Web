@@ -172,7 +172,7 @@ export const HelpCenterSection = () => {
   };
 
   return (
-    <section id="faq" className="footy-card p-4 sm:p-8 lg:p-12 space-y-8 sm:space-y-10 scroll-mt-24">
+    <section className="footy-card p-4 sm:p-8 lg:p-12 space-y-8 sm:space-y-10">
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sport-500/10 border border-sport-500/30 text-sport-500 text-xs font-black uppercase tracking-widest">

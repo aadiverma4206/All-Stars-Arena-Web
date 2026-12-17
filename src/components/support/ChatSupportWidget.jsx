@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Bot, User, MapPin, CreditCard, RefreshCw, Calendar, PhoneCall } from 'lucide-react';
 import { useSupportStore } from '../../store/useSupportStore';
+import { SESSION_KEYS, sessionStore } from '../../utils/storage';
 
 const QUICK_SUGGESTIONS = [
   { id: 'booking', label: 'Issue with Booking', icon: Calendar },
@@ -41,21 +42,28 @@ Our team is here to assist with bookings, tournament slots, and Arena Wallet pay
 You can tap any of the quick suggestion chips above, or call our toll-free support line at **1800-123-4567** (8 AM – 11 PM IST).`,
 };
 
+const DEFAULT_WELCOME_MESSAGE = {
+  id: 'welcome',
+  sender: 'bot',
+  text: 'Hello baller! 👋 Welcome to All Stars Arena Support. How can we assist you today with your booking, turf slot, or wallet?',
+  time: 'Just now',
+};
+
 export const ChatSupportWidget = () => {
   const { isChatOpen, closeChat, openCallModal } = useSupportStore();
   const location = useLocation();
 
-  const [messages, setMessages] = useState([
-    {
-      id: 'welcome',
-      sender: 'bot',
-      text: 'Hello baller! 👋 Welcome to All Stars Arena Support. How can we assist you today with your booking, turf slot, or wallet?',
-      time: 'Just now',
-    },
-  ]);
+  const [messages, setMessages] = useState(() => {
+    const saved = sessionStore.getJSON(SESSION_KEYS.SUPPORT_CHAT_MESSAGES);
+    return Array.isArray(saved) && saved.length > 0 ? saved : [DEFAULT_WELCOME_MESSAGE];
+  });
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    sessionStore.setJSON(SESSION_KEYS.SUPPORT_CHAT_MESSAGES, messages);
+  }, [messages]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://allstarsarenaweb.vercel.app/sitemap.xml

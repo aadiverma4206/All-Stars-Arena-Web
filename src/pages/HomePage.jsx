@@ -1,14 +1,48 @@
-import React from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Star, MapPin, Play, ArrowRight } from 'lucide-react';
 import Button from '../components/common/Button';
 import FootballKickLoader from '../components/common/FootballKickLoader';
-import FootballScene from '../components/football3d/FootballScene';
 import AllStarsLogo from '../components/common/AllStarsLogo';
 import HeroRiverFlow from '../components/common/HeroRiverFlow';
-import HelpCenterSection from '../components/support/HelpCenterSection';
-import BasketballShowcaseSection from '../components/basketball3d/BasketballShowcaseSection';
 import { useThemeStore } from '../store/useThemeStore';
+
+const FootballScene = lazy(() => import('../components/football3d/FootballScene'));
+const HelpCenterSection = lazy(() => import('../components/support/HelpCenterSection'));
+const BasketballShowcaseSection = lazy(() => import('../components/basketball3d/BasketballShowcaseSection'));
+
+const DeferredSection = ({ id, minHeight = '320px', children }) => {
+  const [shouldRender, setShouldRender] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (shouldRender) return undefined;
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldRender(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  return (
+    <div id={id} ref={containerRef} style={{ minHeight: shouldRender ? undefined : minHeight }} className="scroll-mt-24">
+      {shouldRender ? children : null}
+    </div>
+  );
+};
 import forzaBallsPro from '../assets/images/forza-balls-pro.jpg';
 import forzaBallsLight from '../assets/images/forza-balls-light.jpg';
 import forzaSeating from '../assets/images/forza-seating.webp';
@@ -255,7 +289,9 @@ export const HomePage = () => {
 
           {/* Right Column: 3D Interactive Football Only */}
           <div className="lg:col-span-5 flex items-center justify-center relative min-h-[260px] sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px] w-full">
-            <FootballScene />
+            <Suspense fallback={null}>
+              <FootballScene />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -425,6 +461,9 @@ export const HomePage = () => {
               <img 
                 src={isDark ? forzaBallsPro : forzaBallsLight} 
                 alt="FORZA Ultralite and Lite Pro Footballs on Turf"
+                width={800}
+                height={500}
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/assets/images/forza-balls-pro.jpg";
@@ -493,6 +532,9 @@ export const HomePage = () => {
               <img 
                 src={forzaSeating} 
                 alt="FORZA Black Sheltered Team Dugout Seating"
+                width={800}
+                height={500}
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/assets/images/forza-seating.webp";
@@ -558,6 +600,9 @@ export const HomePage = () => {
               <img 
                 src={forzaFootball} 
                 alt="FORZA Official Club FIFA Basic Match Ball"
+                width={800}
+                height={500}
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/assets/images/forza-football.webp";
@@ -695,6 +740,9 @@ export const HomePage = () => {
                 <img 
                   src={forzaGoalkeeper} 
                   alt="FORZA Official Goalkeeper Kit & NGE Gloves"
+                  width={360}
+                  height={440}
+                  decoding="async"
                   className="h-56 w-auto object-contain object-bottom drop-shadow-xl"
                   loading="lazy"
                 />
@@ -735,6 +783,9 @@ export const HomePage = () => {
               <motion.img 
                 src={forzaGoalkeeper} 
                 alt="FORZA Official Goalkeeper Kit & NGE Gloves"
+                width={400}
+                height={440}
+                decoding="async"
                 whileHover={{ scale: 1.04, y: -4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 onError={(e) => {
@@ -890,10 +941,10 @@ export const HomePage = () => {
                         {rev.avatar}
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                        <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
                           {rev.name}
-                        </h4>
-                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 dark:text-slate-400 block truncate">
+                        </h3>
+                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 dark:text-slate-400 block truncate">
                           {rev.role} • {rev.location}
                         </span>
                       </div>
@@ -930,10 +981,10 @@ export const HomePage = () => {
                         {rev.avatar}
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                        <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
                           {rev.name}
-                        </h4>
-                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 dark:text-slate-400 block truncate">
+                        </h3>
+                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 dark:text-slate-400 block truncate">
                           {rev.role} • {rev.location}
                         </span>
                       </div>
@@ -970,10 +1021,10 @@ export const HomePage = () => {
                         {rev.avatar}
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                        <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
                           {rev.name}
-                        </h4>
-                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 dark:text-slate-400 block truncate">
+                        </h3>
+                        <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 dark:text-slate-400 block truncate">
                           {rev.role} • {rev.location}
                         </span>
                       </div>
@@ -1010,10 +1061,18 @@ export const HomePage = () => {
       </section>
 
       {/* 8. HELP & SUPPORT AND LEGAL INFORMATION HUB */}
-      <HelpCenterSection />
+      <DeferredSection id="faq" minHeight="360px">
+        <Suspense fallback={<div className="footy-card p-8 min-h-[360px]" aria-busy="true" />}>
+          <HelpCenterSection />
+        </Suspense>
+      </DeferredSection>
 
       {/* 9. 3D FREESTYLE BASKETBALL ARENA SHOWCASE (SPINNING BALL & HAND) */}
-      <BasketballShowcaseSection />
+      <DeferredSection id="basketball-freestyle" minHeight="480px">
+        <Suspense fallback={<div className="footy-card p-8 min-h-[480px]" aria-busy="true" />}>
+          <BasketballShowcaseSection />
+        </Suspense>
+      </DeferredSection>
 
     </div>
   );

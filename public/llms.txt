@@ -1,0 +1,15 @@
+# All Stars Arena
+
+> Premier 5G synthetic turf football and basketball arena in Raipur, Chhattisgarh, India.
+
+All Stars Arena provides FIFA-grade 5G synthetic turf pitches, sheltered team dugouts, FORZA match equipment, floodlit night play, and community pickup games on VIP Road, Raipur.
+
+## Arena Details
+- **Location**: Infront Of Ram Mandir Babylon International, VIP Road, Raipur, Chhattisgarh, India
+- **Sports**: Football (5v5 / 7v7) and Basketball
+- **Timings**: Open 7 days a week, 06:00 AM to 12:00 AM (Midnight)
+- **Instagram**: https://www.instagram.com/all_stars_arena/
+
+## Public Pages
+- [Home](https://allstarsarenaweb.vercel.app/): Arena overview, venue location & directions, FORZA equipment showcase, player reviews, FAQs, and 3D interactive football/basketball previews.
+- [Privacy Policy](https://allstarsarenaweb.vercel.app/privacy-policy): Privacy practices and data handling information.

@@ -33,8 +33,8 @@ export function getBasketballTextures() {
     return { map: dummy, emissiveMap: dummy, bumpMap: dummy, roughnessMap: dummy };
   }
 
-  const width = 2048;
-  const height = 1024;
+  const width = 1024;
+  const height = 512;
 
   const diffuseCanvas = document.createElement('canvas');
   diffuseCanvas.width = width;

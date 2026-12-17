@@ -1,45 +1,59 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import { STORAGE_KEYS, safeGetJSON, safeRemoveItem, zustandSafeStorage } from '../utils/storage';
 
-// Safely resolve initial theme: 'dark' or 'light'
-const getInitialTheme = () => {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const raw = localStorage.getItem('all_stars_arena_theme_preference');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const saved = parsed?.state?.theme;
-      if (saved === 'light' || saved === 'dark') {
-        return saved;
-      }
-    }
-  } catch {
-    // Fallback to media query or dark
-  }
-
-  // Default to system preference if light, otherwise default dark for arena sports aesthetic
-  if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+const getSystemTheme = () => {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
     return 'light';
   }
   return 'dark';
 };
 
+const getInitialThemeState = () => {
+  if (typeof window === 'undefined') {
+    return { theme: 'dark', hasManualPreference: false };
+  }
+
+  const parsed = safeGetJSON(STORAGE_KEYS.THEME_PREFERENCE);
+  const savedTheme = parsed?.state?.theme;
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return {
+      theme: savedTheme,
+      hasManualPreference: Boolean(parsed?.state?.hasManualPreference ?? true),
+    };
+  }
+
+  return {
+    theme: getSystemTheme(),
+    hasManualPreference: false,
+  };
+};
+
+const initialState = getInitialThemeState();
+
 export const useThemeStore = create(
   persist(
     (set, get) => ({
-      theme: getInitialTheme(),
+      theme: initialState.theme,
+      hasManualPreference: initialState.hasManualPreference,
 
       setTheme: (newTheme) => {
         const validated = newTheme === 'light' ? 'light' : 'dark';
-        set({ theme: validated });
+        set({ theme: validated, hasManualPreference: true });
         get().applyTheme(validated);
       },
 
       toggleTheme: () => {
-        const current = get().theme;
-        const next = current === 'dark' ? 'light' : 'dark';
-        set({ theme: next });
+        const next = get().theme === 'dark' ? 'light' : 'dark';
+        set({ theme: next, hasManualPreference: true });
         get().applyTheme(next);
+      },
+
+      resetThemePreference: () => {
+        safeRemoveItem(STORAGE_KEYS.THEME_PREFERENCE);
+        const systemTheme = getSystemTheme();
+        set({ theme: systemTheme, hasManualPreference: false });
+        get().applyTheme(systemTheme);
       },
 
       applyTheme: (overrideTheme) => {
@@ -47,46 +61,75 @@ export const useThemeStore = create(
         const isDark = activeTheme === 'dark';
 
         if (typeof document !== 'undefined') {
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          document.documentElement.classList.toggle('dark', isDark);
         }
       },
 
       listenToSystemChanges: () => {
-        if (typeof window === 'undefined' || !window.matchMedia) return;
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const handleChange = (e) => {
-          // If no user preference is manually saved yet, follow system
-          try {
-            const raw = localStorage.getItem('all_stars_arena_theme_preference');
-            if (!raw) {
-              const next = e.matches ? 'dark' : 'light';
-              get().setTheme(next);
-            }
-          } catch {
-            // Ignore storage access errors
+        if (typeof window === 'undefined') return undefined;
+
+        const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+        const handleSystemChange = (e) => {
+          if (!get().hasManualPreference) {
+            const next = e.matches ? 'dark' : 'light';
+            set({ theme: next });
+            get().applyTheme(next);
           }
         };
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
-      }
+
+        const handleStorageSync = (e) => {
+          if (e.key !== STORAGE_KEYS.THEME_PREFERENCE) return;
+          if (!e.newValue) {
+            const systemTheme = getSystemTheme();
+            set({ theme: systemTheme, hasManualPreference: false });
+            get().applyTheme(systemTheme);
+            return;
+          }
+
+          try {
+            const parsed = JSON.parse(e.newValue);
+            const nextTheme = parsed?.state?.theme;
+            if (nextTheme === 'light' || nextTheme === 'dark') {
+              set({
+                theme: nextTheme,
+                hasManualPreference: Boolean(parsed?.state?.hasManualPreference ?? true),
+              });
+              get().applyTheme(nextTheme);
+            }
+          } catch {
+            // Ignore malformed cross-tab storage payloads
+          }
+        };
+
+        mediaQuery?.addEventListener('change', handleSystemChange);
+        window.addEventListener('storage', handleStorageSync);
+
+        return () => {
+          mediaQuery?.removeEventListener('change', handleSystemChange);
+          window.removeEventListener('storage', handleStorageSync);
+        };
+      },
     }),
     {
-      name: 'all_stars_arena_theme_preference',
-      // Auto-migrate legacy 'system' value to 'dark' or 'light'
+      name: STORAGE_KEYS.THEME_PREFERENCE,
+      version: 1,
+      storage: createJSONStorage(() => zustandSafeStorage),
+      partialize: (state) => ({
+        theme: state.theme,
+        hasManualPreference: state.hasManualPreference,
+      }),
       migrate: (persistedState) => {
         if (!persistedState || persistedState.theme === 'system' || !persistedState.theme) {
-          const fallback = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           return {
-            ...persistedState,
-            theme: fallback
+            theme: getSystemTheme(),
+            hasManualPreference: false,
           };
         }
-        return persistedState;
-      }
+        return {
+          theme: persistedState.theme === 'light' ? 'light' : 'dark',
+          hasManualPreference: Boolean(persistedState.hasManualPreference ?? true),
+        };
+      },
     }
   )
 );

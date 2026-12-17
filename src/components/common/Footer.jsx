@@ -39,7 +39,7 @@ export const Footer = () => {
         {/* Footer Navigation Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-xs font-semibold text-slate-400">
           <div className="space-y-3">
-            <h4 className="text-white font-extrabold uppercase text-xs tracking-wider">New to All Stars Arena?</h4>
+            <h2 className="text-white font-extrabold uppercase text-xs tracking-wider">New to All Stars Arena?</h2>
             <ul className="space-y-2">
               <li><button onClick={() => scrollTo('about')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">What is All Stars Arena</button></li>
               <li><button onClick={() => scrollTo('how-it-works')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">What to expect</button></li>
@@ -49,7 +49,7 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-white font-extrabold uppercase text-xs tracking-wider">About All Stars Arena</h4>
+            <h2 className="text-white font-extrabold uppercase text-xs tracking-wider">About All Stars Arena</h2>
             <ul className="space-y-2">
               <li><button onClick={() => scrollTo('about')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">Our story</button></li>
               <li><button onClick={() => scrollTo('stats')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">Impact</button></li>
@@ -59,7 +59,7 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-white font-extrabold uppercase text-xs tracking-wider">Popular links</h4>
+            <h2 className="text-white font-extrabold uppercase text-xs tracking-wider">Popular links</h2>
             <ul className="space-y-2">
               <li><button onClick={() => scrollTo('how-it-works')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">Find games</button></li>
               <li><button onClick={() => scrollTo('pitches')} className="hover:text-sport-500 transition-colors cursor-pointer text-left">Game host</button></li>

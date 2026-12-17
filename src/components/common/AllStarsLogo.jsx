@@ -38,8 +38,12 @@ export const AllStarsLogo = ({
       <img
         src="/assets/images/all_stars_arena_logo.png"
         alt="All Stars Arena Logo"
-        className={`${currentSize} object-contain transition-all duration-200 group-hover:scale-105 ${filterClass}`}
+        width={180}
+        height={72}
+        decoding="async"
+        className={`${currentSize} object-contain transition-transform duration-200 group-hover:scale-105 ${filterClass}`}
         onError={(e) => {
+          e.currentTarget.onerror = null;
           e.currentTarget.src = '/all_stars_arena_logo.png';
         }}
       />

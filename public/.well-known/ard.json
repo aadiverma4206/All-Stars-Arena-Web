@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "name": "All Stars Arena",
+  "description": "Premier 5G synthetic turf football and basketball arena in Raipur, Chhattisgarh, India.",
+  "url": "https://allstarsarenaweb.vercel.app/",
+  "llms_txt": "https://allstarsarenaweb.vercel.app/llms.txt",
+  "sitemap": "https://allstarsarenaweb.vercel.app/sitemap.xml",
+  "routes": [
+    {
+      "path": "/",
+      "title": "All Stars Arena — Premier Football & Basketball Arena, Raipur"
+    },
+    {
+      "path": "/privacy-policy",
+      "title": "Privacy Policy — All Stars Arena"
+    }
+  ]
+}

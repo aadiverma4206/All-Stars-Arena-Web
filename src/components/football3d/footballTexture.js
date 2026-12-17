@@ -14,23 +14,10 @@ export function getRealisticFootballTexture() {
   }
 
   // 1024x512 is high-density Retina resolution for a 500px 3D sphere,
-  // 75% lighter in GPU memory than 2048x1024, ultra fast generation (<20ms).
+  // 75% lighter in GPU memory than 2048x1024, ultra fast generation.
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 512;
-  canvas.style.position = 'fixed';
-  canvas.style.left = '-9999px';
-  canvas.style.top = '-9999px';
-  canvas.style.width = '1px';
-  canvas.style.height = '1px';
-  canvas.style.opacity = '0';
-  canvas.style.pointerEvents = 'none';
-  canvas.setAttribute('aria-hidden', 'true');
-
-  // Connecting to DOM ensures Chromium NEVER discards or hibernates this canvas
-  if (document.body && !canvas.isConnected) {
-    document.body.appendChild(canvas);
-  }
 
   const ctx = canvas.getContext('2d');
   if (!ctx) {
@@ -45,8 +32,8 @@ export function getRealisticFootballTexture() {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // 2. Realistic leather micro-pore noise
-  for (let i = 0; i < 20000; i++) {
+  // 2. Realistic leather micro-pore noise (kept lightweight for fast main-thread startup)
+  for (let i = 0; i < 6000; i++) {
     const x = Math.random() * canvas.width;
     const y = Math.random() * canvas.height;
     const alpha = 0.03 + Math.random() * 0.06;

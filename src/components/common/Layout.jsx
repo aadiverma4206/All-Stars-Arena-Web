@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import LegalModal from '../support/LegalModal';
-import CallSupportModal from '../support/CallSupportModal';
-import ChatSupportWidget from '../support/ChatSupportWidget';
+
+const LegalModal = lazy(() => import('../support/LegalModal'));
+const CallSupportModal = lazy(() => import('../support/CallSupportModal'));
+const ChatSupportWidget = lazy(() => import('../support/ChatSupportWidget'));
 
 export const Layout = ({ children }) => {
   return (
@@ -14,10 +15,12 @@ export const Layout = ({ children }) => {
       </main>
       <Footer />
 
-      {/* Global Help & Support and Legal Modals */}
-      <LegalModal />
-      <CallSupportModal />
-      <ChatSupportWidget />
+      {/* Global Help & Support and Legal Modals (lazy-loaded off critical path) */}
+      <Suspense fallback={null}>
+        <LegalModal />
+        <CallSupportModal />
+        <ChatSupportWidget />
+      </Suspense>
     </div>
   );
 };

@@ -33,7 +33,7 @@ export function FootballScene() {
       <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(34,197,94,0.14)_0%,_transparent_70%)] blur-3xl pointer-events-none" />
 
       <ErrorBoundary fallback={<FootballFallback theme={theme} />}>
-        <Suspense fallback={<FootballFallback theme={theme} />}>
+        <Suspense fallback={null}>
           <Canvas
             camera={{ position: [0, 0, 6.0], fov: 42 }}
             dpr={[1, 2]}

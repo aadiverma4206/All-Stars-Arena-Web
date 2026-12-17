@@ -27,8 +27,7 @@ export const BasketballShowcaseSection = () => {
 
   return (
     <section 
-      id="basketball-freestyle"
-      className="scroll-mt-24 my-8 sm:my-12"
+      className="my-8 sm:my-12"
     >
       {/* Premium All Stars Arena Stadium Card */}
       <div 
