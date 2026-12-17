@@ -1,0 +1,14 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_WHATSAPP_COMMUNITY_URL: ${VITE_WHATSAPP_COMMUNITY_URL}
+        VITE_INSTAGRAM_URL: ${VITE_INSTAGRAM_URL}
+        VITE_ARENA_LOCATION_COORDS: ${VITE_ARENA_LOCATION_COORDS}
+        VITE_ARENA_ADDRESS: ${VITE_ARENA_ADDRESS}
+    container_name: all-stars-arena-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
