@@ -194,77 +194,77 @@ export const HelpCenterSection = () => {
           className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sport-500/15 via-sport-500/5 to-transparent border border-sport-500/40 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm"
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="w-9 h-9 rounded-xl bg-sport-500 text-slate-950 flex items-center justify-center font-black">
+            <div className="w-9 h-9 rounded-xl bg-sport-500 text-slate-950 flex items-center justify-center font-black shadow-sm group-hover:scale-105 transition-transform">
               <MessageSquare className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               Live Bot
             </span>
           </div>
-          <h4 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
+          <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
             Chat Support
-          </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Instant automated answers for bookings &amp; refunds.
           </p>
         </button>
 
         <button
           onClick={openCallModal}
-          className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm"
+          className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sport-500/15 via-sport-500/5 to-transparent border border-sport-500/40 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm"
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center font-black">
+            <div className="w-9 h-9 rounded-xl bg-sport-500 text-slate-950 flex items-center justify-center font-black shadow-sm group-hover:scale-105 transition-transform">
               <PhoneCall className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               Toll-Free
             </span>
           </div>
-          <h4 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
+          <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
             Call Support
-          </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             1800-123-4567 • 8 AM to 11 PM IST direct support.
           </p>
         </button>
 
         <Link
           to="/privacy-policy"
-          className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm block"
+          className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sport-500/15 via-sport-500/5 to-transparent border border-sport-500/40 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm block"
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center font-black">
+            <div className="w-9 h-9 rounded-xl bg-sport-500 text-slate-950 flex items-center justify-center font-black shadow-sm group-hover:scale-105 transition-transform">
               <Shield className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               Legal URL
             </span>
           </div>
-          <h4 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
+          <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
             Privacy Policy
-          </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Razorpay security, AWS S3 storage &amp; account rights.
           </p>
         </Link>
 
         <button
           onClick={() => openLegalModal('terms')}
-          className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm"
+          className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sport-500/15 via-sport-500/5 to-transparent border border-sport-500/40 hover:border-sport-500 text-left transition-all group cursor-pointer shadow-sm"
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center font-black">
+            <div className="w-9 h-9 rounded-xl bg-sport-500 text-slate-950 flex items-center justify-center font-black shadow-sm group-hover:scale-105 transition-transform">
               <FileText className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               Rules
             </span>
           </div>
-          <h4 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
+          <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase group-hover:text-sport-500 transition-colors">
             Terms of Use
-          </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             4-hour refund rule, court conduct &amp; media rights.
           </p>
         </button>
